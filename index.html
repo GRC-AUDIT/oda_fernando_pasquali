@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APERS Acessível — Uma jornada pela memória e pela inclusão</title>
+  <style>
+    :root {
+      --bg-page: #dff7e8;
+      --bg-card: #ffffff;
+      --bg-soft: #eefbf2;
+      --bg-highlight: #dcf5e3;
+      --green-dark: #0f5c36;
+      --green-mid: #177a48;
+      --green-light: #22995b;
+      --gold: #f5b700;
+      --gold-dark: #c99200;
+      --text-main: #132219;
+      --text-muted: #2f4839;
+      --border-soft: #b8e4c7;
+      --shadow: 0 8px 24px rgba(15, 92, 54, 0.12);
+      --radius-lg: 22px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 40px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--green-dark);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Cabeçalho */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+      border: 3px solid var(--green-light);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      background-color: var(--gold);
+      color: #132219;
+      font-weight: 800;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.15;
+      color: var(--gold);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 12px;
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 600;
+    }
+
+    .hero-banner {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border-left: 5px solid var(--gold);
+    }
+
+    /* Resumo / Enquadramento */
+    .meta-box {
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .meta-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+    }
+
+    .meta-list li {
+      margin-bottom: 8px;
+    }
+
+    .how-to-explore {
+      background-color: var(--bg-highlight);
+      border-left: 5px solid var(--green-mid);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-weight: 600;
+    }
+
+    /* Paradas da jornada */
+    .journey {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .stop {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 16px;
+      align-items: start;
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stop-number {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background-color: var(--gold);
+      color: #132219;
+      border: 4px solid var(--green-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .stop-content h2 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      color: var(--green-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .stop-content ul {
+      margin: 0 0 14px;
+      padding-left: 20px;
+    }
+
+    .stop-content li {
+      margin-bottom: 8px;
+    }
+
+    .callout {
+      background-color: var(--bg-soft);
+      border: 1.5px solid var(--green-light);
+      border-left: 5px solid var(--green-dark);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    .question-list {
+      list-style: upper-alpha;
+      margin: 8px 0 12px;
+      padding-left: 24px;
+    }
+
+    .question-list li {
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--green-dark);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: var(--green-mid);
+    }
+
+    /* Botão interativo opcional para verificar respostas */
+    details.answer-box {
+      margin-top: 12px;
+      background-color: var(--bg-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+    }
+
+    details.answer-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    /* Rodapé informativo */
+    .footer-info {
+      margin-top: 26px;
+      background-color: var(--bg-card);
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-info ul {
+      margin: 0 0 12px;
+      padding-left: 20px;
+    }
+
+    .footer-info li {
+      margin-bottom: 8px;
+    }
+
+    .source-note {
+      margin: 0;
+      font-weight: 700;
+      color: var(--green-dark);
+      background-color: var(--bg-highlight);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+    }
+
+    @media (max-width: 640px) {
+      .stop {
+        grid-template-columns: 1fr;
+      }
+
+      .stop-number {
+        width: 52px;
+        height: 52px;
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <span class="hero-eyebrow">Guia Educativo e Inclusivo</span>
+      <h1>APERS ACESSÍVEL</h1>
+      <p class="hero-subtitle">Uma jornada pela memória e pela inclusão</p>
+      <p class="hero-banner">6 paradas para aprender e agir!</p>
+    </header>
+
+    <section class="meta-box" aria-label="Informações gerais da jornada">
+      <ul class="meta-list">
+        <li><strong>Objetivo:</strong> promover o acesso à informação e ao património do APERS, reconhecendo barreiras e propondo soluções inclusivas.</li>
+        <li><strong>Público-alvo:</strong> estudantes dos anos finais do Ensino Fundamental, Ensino Médio, EJA e demais interessados.</li>
+        <li><strong>Habilidades:</strong> reconhecer barreiras, explorar recursos e propor melhorias.</li>
+      </ul>
+      <div class="how-to-explore">
+        <strong>Como explorar:</strong> siga os números no seu ritmo. Releia quando precisar.
+      </div>
+    </section>
+
+    <section class="journey" aria-label="As 6 paradas da jornada">
+      <article class="stop" id="parada-1">
+        <div class="stop-number" aria-hidden="true">1</div>
+        <div class="stop-content">
+          <h2>A memória é de todos</h2>
+          <ul>
+            <li>O Arquivo Público do Estado do Rio Grande do Sul preserva documentos que ajudam a conhecer histórias e exercer direitos.</li>
+            <li>Acessibilidade é garantir que diferentes pessoas possam participar com autonomia e respeito.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="stop" id="parada-2">
+        <div class="stop-number" aria-hidden="true">2</div>
+        <div class="stop-content">
+          <h2>Identifique as barreiras</h2>
+          <ul>
+            <li><strong>Físicas:</strong> obstáculos ao acesso e à circulação.</li>
+            <li><strong>Comunicacionais:</strong> informações sem formatos acessíveis.</li>
+            <li><strong>Digitais:</strong> páginas difíceis de ler ou navegar.</li>
+            <li><strong>Atitudinais:</strong> preconceito e falta de escuta.</li>
+          </ul>
+          <div class="callout">
+            Antes de visitar o APERS, confirme as condições de acesso e o apoio disponível. As fotos não comprovam a acessibilidade dos espaços.
+          </div>
+        </div>
+      </article>
+
+      <article class="stop" id="parada-3">
+        <div class="stop-number" aria-hidden="true">3</div>
+        <div class="stop-content">
+          <h2>Explore e inclua</h2>
+          <ul>
+            <li>O portal do APERS informa recursos de alto contraste e atalhos de teclado.</li>
+            <li><strong>Experimente no computador:</strong> <strong>Tab</strong> percorre links; <strong>Enter</strong> abre; <strong>Ctrl</strong> e a tecla <strong>+</strong> ampliam a página.</li>
+            <li>Os comandos podem variar conforme o navegador.</li>
+            <li><strong>Boas práticas:</strong> descrição de imagens, legendas, Libras, linguagem clara e informação que não dependa apenas de cores.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="stop" id="parada-4">
+        <div class="stop-number" aria-hidden="true">4</div>
+        <div class="stop-content">
+          <h2>Missão: uma visita para todos</h2>
+          <ul>
+            <li><strong>Situação hipotética:</strong> um convite de visita ao APERS traz foto sem descrição, vídeo sem legendas e orientações apenas por cores.</li>
+            <li>Crie uma solução para cada barreira. Explique quem ela ajuda e como amplia a autonomia.</li>
+            <li><strong>Atitude inclusiva:</strong> pergunte como ajudar e respeite a escolha da pessoa.</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="stop" id="parada-5">
+        <div class="stop-number" aria-hidden="true">5</div>
+        <div class="stop-content">
+          <h2>Confira o que aprendeu</h2>
+          <ul>
+            <li>
+              <strong>Responda antes de olhar as respostas:</strong>
+              <ol class="question-list">
+                <li>Como comunicar uma foto a quem não a vê?</li>
+                <li>Como acompanhar a fala de um vídeo sem ouvir?</li>
+                <li>Só usar cores é suficiente para orientar?</li>
+              </ol>
+            </li>
+            <li>
+              <strong>Confira:</strong>
+              <strong>A.</strong> Descrição textual.
+              <strong>B.</strong> Legendas.
+              <strong>C.</strong> Não: acrescente texto ou símbolos identificados.
+            </li>
+          </ul>
+
+          <details class="answer-box">
+            <summary>Ver síntese da conferência (clique após responder)</summary>
+            <p>
+              <strong>A:</strong> Descrição textual da imagem.<br />
+              <strong>B:</strong> Legendas (e, quando possível, tradução em Libras).<br />
+              <strong>C:</strong> Não: acrescente texto ou símbolos identificados.
+            </p>
+          </details>
+
+          <div class="callout">
+            Seu desafio está concluído quando você acerta as três questões e justifica as três soluções da missão. Se precisar, revise e tente novamente!
+          </div>
+        </div>
+      </article>
+
+      <article class="stop" id="parada-6">
+        <div class="stop-number" aria-hidden="true">6</div>
+        <div class="stop-content">
+          <h2>Continue no portal do APERS</h2>
+          <ul>
+            <li>
+              <strong>Acessibilidade:</strong> conheça os recursos informados pelo portal.
+              <a href="https://www.apers.rs.gov.br/acessibilidade" target="_blank" rel="noopener noreferrer">
+                https://www.apers.rs.gov.br/acessibilidade
+              </a>
+            </li>
+            <li>
+              <strong>Serviços:</strong> informe-se para planejar sua visita.
+              <a href="https://www.apers.rs.gov.br/servicos" target="_blank" rel="noopener noreferrer">
+                https://www.apers.rs.gov.br/servicos
+              </a>
+            </li>
+            <li>Digite os endereços no navegador.</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <footer class="footer-info" aria-label="Notas sobre o material e fontes">
+      <ul>
+        <li><strong>Neste infográfico:</strong> linguagem direta, etapas numeradas e informação que não dependa apenas de cores.</li>
+        <li><strong>Imagem estática:</strong> para acesso por leitores de tela, acompanhe este material de uma versão textual acessível. Os recursos do portal são acessados nos endereços acima.</li>
+      </ul>
+      <p class="source-note">
+        Fonte das informações: portal do APERS. Fotografias fornecidas pelo autor do material.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

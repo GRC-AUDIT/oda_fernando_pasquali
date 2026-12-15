@@ -14,9 +14,7 @@
       --green-mid: #177a48;
       --green-light: #22995b;
       --gold: #f5b700;
-      --gold-dark: #c99200;
       --text-main: #132219;
-      --text-muted: #2f4839;
       --border-soft: #b8e4c7;
       --shadow: 0 8px 24px rgba(15, 92, 54, 0.12);
       --radius-lg: 22px;
@@ -29,7 +27,7 @@
 
     body {
       margin: 0;
-      padding: 20px 14px 40px;
+      padding: 20px 14px 48px;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
@@ -42,16 +40,20 @@
     }
 
     .container {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
     }
 
     /* Cabeçalho */
     .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
       background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
       color: #ffffff;
       border-radius: var(--radius-lg);
-      padding: 28px 24px;
+      padding: 26px 24px;
       box-shadow: var(--shadow);
       margin-bottom: 20px;
       border: 3px solid var(--green-light);
@@ -72,20 +74,20 @@
 
     .hero h1 {
       margin: 0 0 6px;
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-size: clamp(1.8rem, 4vw, 2.55rem);
       line-height: 1.15;
       color: var(--gold);
     }
 
     .hero-subtitle {
       margin: 0 0 12px;
-      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-size: clamp(1.05rem, 2.3vw, 1.35rem);
       font-weight: 600;
     }
 
     .hero-banner {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       background: rgba(255, 255, 255, 0.14);
       padding: 10px 14px;
@@ -93,8 +95,21 @@
       border-left: 5px solid var(--gold);
     }
 
+    .hero-facade {
+      width: 220px;
+      max-width: 100%;
+      border-radius: var(--radius-md);
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+      background: #fff;
+    }
+
     /* Resumo / Enquadramento */
     .meta-box {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 18px;
+      align-items: start;
       background-color: var(--bg-card);
       border: 2px solid var(--border-soft);
       border-radius: var(--radius-lg);
@@ -155,12 +170,47 @@
       flex-shrink: 0;
     }
 
+    .stop-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
     .stop-content h2 {
-      margin: 0 0 12px;
+      margin: 0;
       font-size: 1.35rem;
       color: var(--green-dark);
       text-transform: uppercase;
       letter-spacing: 0.02em;
+    }
+
+    .figures-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin: 12px 0 14px;
+    }
+
+    .figure-card {
+      background-color: var(--bg-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .figure-card figcaption {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      text-align: center;
     }
 
     .stop-content ul {
@@ -203,7 +253,6 @@
       color: var(--green-mid);
     }
 
-    /* Botão interativo opcional para verificar respostas */
     details.answer-box {
       margin-top: 12px;
       background-color: var(--bg-soft);
@@ -220,6 +269,10 @@
 
     /* Rodapé informativo */
     .footer-info {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: start;
       margin-top: 26px;
       background-color: var(--bg-card);
       border: 2px solid var(--border-soft);
@@ -246,7 +299,61 @@
       border-radius: var(--radius-md);
     }
 
-    @media (max-width: 640px) {
+    /* Anexo completo ao final */
+    .full-attachment-section {
+      margin-top: 32px;
+      background-color: var(--bg-card);
+      border: 3px solid var(--green-mid);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .full-attachment-section h2 {
+      margin: 0 0 8px;
+      color: var(--green-dark);
+      font-size: 1.4rem;
+    }
+
+    .attachment-note {
+      margin: 0 0 16px;
+      color: #2f4839;
+      font-size: 0.95rem;
+    }
+
+    .attachment-img-wrapper {
+      text-align: center;
+      background-color: var(--bg-soft);
+      border: 2px dashed var(--green-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .attachment-img-wrapper img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .attachment-fallback-msg {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+
+    @media (max-width: 700px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .meta-box,
+      .footer-info {
+        grid-template-columns: 1fr;
+      }
+
       .stop {
         grid-template-columns: 1fr;
       }
@@ -261,29 +368,110 @@
 </head>
 <body>
   <main class="container">
+    <!-- Cabeçalho + Figura da fachada do edifício no topo direito -->
     <header class="hero">
-      <span class="hero-eyebrow">Guia Educativo e Inclusivo</span>
-      <h1>APERS ACESSÍVEL</h1>
-      <p class="hero-subtitle">Uma jornada pela memória e pela inclusão</p>
-      <p class="hero-banner">6 paradas para aprender e agir!</p>
+      <div>
+        <span class="hero-eyebrow">Guia Educativo e Inclusivo</span>
+        <h1>APERS ACESSÍVEL</h1>
+        <p class="hero-subtitle">Uma jornada pela memória e pela inclusão</p>
+        <p class="hero-banner">6 paradas para aprender e agir!</p>
+      </div>
+
+      <!-- Figura do edifício do APERS no cabeçalho -->
+      <svg class="hero-facade" viewBox="0 0 240 130" role="img" aria-label="Fotografia ilustrada da fachada histórica com árvores no topo do infográfico">
+        <rect width="240" height="130" fill="#8ecae6" />
+        <rect x="10" y="28" width="220" height="92" rx="4" fill="#f3ead8" stroke="#b9a88a" stroke-width="2" />
+        <rect x="24" y="46" width="26" height="42" rx="2" fill="#5c4d3c" />
+        <rect x="62" y="46" width="26" height="42" rx="2" fill="#5c4d3c" />
+        <rect x="100" y="46" width="26" height="42" rx="2" fill="#5c4d3c" />
+        <rect x="138" y="46" width="26" height="42" rx="2" fill="#5c4d3c" />
+        <rect x="176" y="46" width="26" height="42" rx="2" fill="#5c4d3c" />
+        <rect x="10" y="94" width="220" height="26" fill="#e6d7be" />
+        <circle cx="32" cy="72" r="28" fill="#2d7a46" opacity="0.92" />
+        <circle cx="54" cy="84" r="22" fill="#1e5c32" opacity="0.92" />
+        <circle cx="14" cy="86" r="20" fill="#3a9156" opacity="0.92" />
+      </svg>
     </header>
 
+    <!-- Enquadramento + Figura da prancheta com lista de verificação -->
     <section class="meta-box" aria-label="Informações gerais da jornada">
-      <ul class="meta-list">
-        <li><strong>Objetivo:</strong> promover o acesso à informação e ao património do APERS, reconhecendo barreiras e propondo soluções inclusivas.</li>
-        <li><strong>Público-alvo:</strong> estudantes dos anos finais do Ensino Fundamental, Ensino Médio, EJA e demais interessados.</li>
-        <li><strong>Habilidades:</strong> reconhecer barreiras, explorar recursos e propor melhorias.</li>
-      </ul>
-      <div class="how-to-explore">
-        <strong>Como explorar:</strong> siga os números no seu ritmo. Releia quando precisar.
+      <svg width="68" height="82" viewBox="0 0 68 82" role="img" aria-label="Ilustração de prancheta com três itens verificados em verde">
+        <rect x="8" y="10" width="52" height="66" rx="6" fill="#f6c445" stroke="#3b2f1e" stroke-width="3" />
+        <rect x="15" y="18" width="38" height="50" rx="3" fill="#ffffff" />
+        <rect x="23" y="4" width="22" height="10" rx="3" fill="#9aa5b1" stroke="#3b2f1e" stroke-width="2.5" />
+        <path d="M21 30l4 4 7-8" fill="none" stroke="#177a48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="36" y1="30" x2="48" y2="30" stroke="#4a5568" stroke-width="3" stroke-linecap="round" />
+        <path d="M21 44l4 4 7-8" fill="none" stroke="#177a48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="36" y1="44" x2="48" y2="44" stroke="#4a5568" stroke-width="3" stroke-linecap="round" />
+        <path d="M21 58l4 4 7-8" fill="none" stroke="#177a48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <line x1="36" y1="58" x2="48" y2="58" stroke="#4a5568" stroke-width="3" stroke-linecap="round" />
+      </svg>
+
+      <div>
+        <ul class="meta-list">
+          <li><strong>Objetivo:</strong> promover o acesso à informação e ao património do APERS, reconhecendo barreiras e propondo soluções inclusivas.</li>
+          <li><strong>Público-alvo:</strong> estudantes dos anos finais do Ensino Fundamental, Ensino Médio, EJA e demais interessados.</li>
+          <li><strong>Habilidades:</strong> reconhecer barreiras, explorar recursos e propor melhorias.</li>
+        </ul>
+        <div class="how-to-explore">
+          <strong>Como explorar:</strong> siga os números no seu ritmo. Releia quando precisar.
+        </div>
       </div>
     </section>
 
+    <!-- As 6 Paradas com as respetivas figuras -->
     <section class="journey" aria-label="As 6 paradas da jornada">
+      <!-- Parada 1 -->
       <article class="stop" id="parada-1">
         <div class="stop-number" aria-hidden="true">1</div>
         <div class="stop-content">
           <h2>A memória é de todos</h2>
+
+          <div class="figures-strip">
+            <figure class="figure-card">
+              <svg width="92" height="92" viewBox="0 0 92 92" role="img" aria-label="Ilustração de estudante com mochila e lupa">
+                <circle cx="42" cy="34" r="14" fill="#8d5524" />
+                <path d="M26 34c0-12 8-20 18-20 10 0 16 6 16 16-4-4-9-6-15-6-7 0-13 4-19 10z" fill="#2b1b12" />
+                <rect x="26" y="48" width="32" height="34" rx="10" fill="#8b5cf6" />
+                <rect x="18" y="52" width="10" height="24" rx="4" fill="#f5b700" />
+                <circle cx="64" cy="44" r="12" fill="#e0f7fa" stroke="#0f5c36" stroke-width="3.5" />
+                <line x1="73" y1="53" x2="83" y2="63" stroke="#0f5c36" stroke-width="4" stroke-linecap="round" />
+                <line x1="62" y1="22" x2="66" y2="15" stroke="#f5b700" stroke-width="3" stroke-linecap="round" />
+                <line x1="73" y1="26" x2="80" y2="22" stroke="#f5b700" stroke-width="3" stroke-linecap="round" />
+              </svg>
+              <figcaption>Estudante com lupa</figcaption>
+            </figure>
+
+            <figure class="figure-card">
+              <svg width="112" height="92" viewBox="0 0 112 92" role="img" aria-label="Fotografia ilustrada do acervo com estantes altas e escada">
+                <rect x="4" y="4" width="104" height="84" rx="6" fill="#4a2c18" />
+                <rect x="12" y="10" width="24" height="72" fill="#7c4a27" />
+                <rect x="44" y="10" width="24" height="72" fill="#7c4a27" />
+                <rect x="76" y="10" width="24" height="72" fill="#7c4a27" />
+                <line x1="12" y1="24" x2="36" y2="24" stroke="#f3d59b" stroke-width="3" />
+                <line x1="12" y1="40" x2="36" y2="40" stroke="#f3d59b" stroke-width="3" />
+                <line x1="12" y1="56" x2="36" y2="56" stroke="#f3d59b" stroke-width="3" />
+                <line x1="44" y1="28" x2="68" y2="28" stroke="#f3d59b" stroke-width="3" />
+                <line x1="44" y1="46" x2="68" y2="46" stroke="#f3d59b" stroke-width="3" />
+                <line x1="78" y1="16" x2="90" y2="82" stroke="#1e293b" stroke-width="3" />
+                <line x1="88" y1="16" x2="100" y2="82" stroke="#1e293b" stroke-width="3" />
+              </svg>
+              <figcaption>Acervo e estantes</figcaption>
+            </figure>
+
+            <figure class="figure-card">
+              <svg width="112" height="92" viewBox="0 0 112 92" role="img" aria-label="Fotografia ilustrada de arquivo com janela ao fundo e escada">
+                <rect x="4" y="4" width="104" height="84" rx="6" fill="#6b4423" />
+                <rect x="10" y="10" width="26" height="72" fill="#8d5b32" />
+                <rect x="76" y="10" width="26" height="72" fill="#8d5b32" />
+                <path d="M44 48a12 12 0 0 1 24 0v22H44z" fill="#e6f7ff" stroke="#d8c39e" stroke-width="2" />
+                <line x1="56" y1="36" x2="56" y2="70" stroke="#d8c39e" stroke-width="2" />
+                <line x1="24" y1="22" x2="34" y2="82" stroke="#1e293b" stroke-width="3" />
+              </svg>
+              <figcaption>Sala de guarda e janela</figcaption>
+            </figure>
+          </div>
+
           <ul>
             <li>O Arquivo Público do Estado do Rio Grande do Sul preserva documentos que ajudam a conhecer histórias e exercer direitos.</li>
             <li>Acessibilidade é garantir que diferentes pessoas possam participar com autonomia e respeito.</li>
@@ -291,10 +479,36 @@
         </div>
       </article>
 
+      <!-- Parada 2 -->
       <article class="stop" id="parada-2">
         <div class="stop-number" aria-hidden="true">2</div>
         <div class="stop-content">
           <h2>Identifique as barreiras</h2>
+
+          <div class="figures-strip">
+            <figure class="figure-card">
+              <svg width="124" height="92" viewBox="0 0 124 92" role="img" aria-label="Fotografia ilustrada de janelas e fachada do edifício">
+                <rect x="4" y="4" width="116" height="84" rx="6" fill="#efe4ce" stroke="#b9a88a" stroke-width="2" />
+                <rect x="16" y="16" width="24" height="58" rx="12" fill="#4b3b2a" stroke="#d4af37" stroke-width="2.5" />
+                <rect x="50" y="16" width="24" height="58" rx="12" fill="#4b3b2a" stroke="#d4af37" stroke-width="2.5" />
+                <rect x="84" y="16" width="24" height="58" rx="12" fill="#4b3b2a" stroke="#d4af37" stroke-width="2.5" />
+              </svg>
+              <figcaption>Fachada e janelas</figcaption>
+            </figure>
+
+            <figure class="figure-card">
+              <svg width="104" height="92" viewBox="0 0 104 92" role="img" aria-label="Ilustração de jovem em cadeira de rodas">
+                <circle cx="46" cy="24" r="11" fill="#8d5524" />
+                <path d="M36 22c0-8 6-13 13-13 7 0 11 4 11 10-4-3-8-4-12-4-5 0-9 3-12 7z" fill="#1f140d" />
+                <rect x="36" y="36" width="20" height="22" rx="6" fill="#f5b700" />
+                <path d="M40 58h22l8 14" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="44" cy="70" r="13" fill="none" stroke="#1e293b" stroke-width="3.5" />
+                <circle cx="72" cy="76" r="6" fill="none" stroke="#1e293b" stroke-width="3" />
+              </svg>
+              <figcaption>Jovem em cadeira de rodas</figcaption>
+            </figure>
+          </div>
+
           <ul>
             <li><strong>Físicas:</strong> obstáculos ao acesso e à circulação.</li>
             <li><strong>Comunicacionais:</strong> informações sem formatos acessíveis.</li>
@@ -307,10 +521,51 @@
         </div>
       </article>
 
+      <!-- Parada 3 -->
       <article class="stop" id="parada-3">
         <div class="stop-number" aria-hidden="true">3</div>
         <div class="stop-content">
           <h2>Explore e inclua</h2>
+
+          <div class="figures-strip">
+            <figure class="figure-card">
+              <svg width="104" height="72" viewBox="0 0 104 72" role="img" aria-label="Ilustração de teclado de computador">
+                <rect x="8" y="16" width="88" height="44" rx="7" fill="#cbd5e1" stroke="#1e293b" stroke-width="3" />
+                <rect x="16" y="24" width="8" height="8" rx="1.5" fill="#fff" stroke="#334155" stroke-width="1.5" />
+                <rect x="28" y="24" width="8" height="8" rx="1.5" fill="#fff" stroke="#334155" stroke-width="1.5" />
+                <rect x="40" y="24" width="8" height="8" rx="1.5" fill="#fff" stroke="#334155" stroke-width="1.5" />
+                <rect x="52" y="24" width="8" height="8" rx="1.5" fill="#fff" stroke="#334155" stroke-width="1.5" />
+                <rect x="64" y="24" width="8" height="8" rx="1.5" fill="#fff" stroke="#334155" stroke-width="1.5" />
+                <rect x="76" y="24" width="12" height="8" rx="1.5" fill="#fff" stroke="#334155" stroke-width="1.5" />
+                <rect x="28" y="42" width="48" height="9" rx="2" fill="#fff" stroke="#334155" stroke-width="1.5" />
+              </svg>
+              <figcaption>Teclado e atalhos</figcaption>
+            </figure>
+
+            <figure class="figure-card">
+              <svg width="112" height="72" viewBox="0 0 112 72" role="img" aria-label="Ilustração de balão de legenda e ícone AA de ampliação de texto">
+                <rect x="8" y="12" width="52" height="36" rx="12" fill="#d8b4fe" stroke="#1e293b" stroke-width="2.5" />
+                <circle cx="22" cy="30" r="3" fill="#1e293b" />
+                <circle cx="34" cy="30" r="3" fill="#1e293b" />
+                <circle cx="46" cy="30" r="3" fill="#1e293b" />
+                <rect x="66" y="16" width="38" height="38" rx="8" fill="#facc15" stroke="#1e293b" stroke-width="2.5" />
+                <text x="85" y="42" text-anchor="middle" font-size="18" font-weight="900" fill="#1e293b">AA</text>
+              </svg>
+              <figcaption>Legendas e ajuste AA</figcaption>
+            </figure>
+
+            <figure class="figure-card">
+              <svg width="96" height="82" viewBox="0 0 96 82" role="img" aria-label="Ilustração de pessoa sinalizando em Libras">
+                <circle cx="48" cy="24" r="11" fill="#f1c27d" />
+                <path d="M36 22c0-8 6-13 12-13 7 0 12 5 12 13-4-4-8-5-12-5s-8 1-12 5z" fill="#ea580c" />
+                <rect x="35" y="36" width="26" height="36" rx="8" fill="#1e293b" />
+                <circle cx="24" cy="44" r="7" fill="#f1c27d" stroke="#1e293b" stroke-width="2" />
+                <circle cx="72" cy="44" r="7" fill="#f1c27d" stroke="#1e293b" stroke-width="2" />
+              </svg>
+              <figcaption>Comunicação em Libras</figcaption>
+            </figure>
+          </div>
+
           <ul>
             <li>O portal do APERS informa recursos de alto contraste e atalhos de teclado.</li>
             <li><strong>Experimente no computador:</strong> <strong>Tab</strong> percorre links; <strong>Enter</strong> abre; <strong>Ctrl</strong> e a tecla <strong>+</strong> ampliam a página.</li>
@@ -320,10 +575,36 @@
         </div>
       </article>
 
+      <!-- Parada 4 -->
       <article class="stop" id="parada-4">
         <div class="stop-number" aria-hidden="true">4</div>
         <div class="stop-content">
           <h2>Missão: uma visita para todos</h2>
+
+          <div class="figures-strip">
+            <figure class="figure-card">
+              <svg width="168" height="88" viewBox="0 0 168 88" role="img" aria-label="Ilustração de três estudantes segurando cartões de imagem, legenda CC e texto">
+                <!-- Pessoa 1 -->
+                <circle cx="32" cy="24" r="9" fill="#8d5524" />
+                <rect x="20" y="34" width="24" height="32" rx="7" fill="#22c55e" />
+                <rect x="10" y="48" width="28" height="22" rx="3" fill="#fff" stroke="#1e293b" stroke-width="2" />
+                <rect x="14" y="52" width="20" height="12" fill="#bbf7d0" />
+                <!-- Pessoa 2 -->
+                <circle cx="84" cy="24" r="9" fill="#f1c27d" />
+                <rect x="72" y="34" width="24" height="32" rx="7" fill="#ec4899" />
+                <rect x="70" y="48" width="28" height="22" rx="3" fill="#fff" stroke="#1e293b" stroke-width="2" />
+                <text x="84" y="63" text-anchor="middle" font-size="11" font-weight="900" fill="#1e293b">CC</text>
+                <!-- Pessoa 3 -->
+                <circle cx="136" cy="24" r="9" fill="#f1c27d" />
+                <rect x="124" y="34" width="24" height="32" rx="7" fill="#3b82f6" />
+                <rect x="130" y="48" width="28" height="22" rx="3" fill="#fff" stroke="#1e293b" stroke-width="2" />
+                <line x1="135" y1="55" x2="153" y2="55" stroke="#1e293b" stroke-width="2.5" />
+                <line x1="135" y1="62" x2="153" y2="62" stroke="#1e293b" stroke-width="2.5" />
+              </svg>
+              <figcaption>Grupo com cartões de acessibilidade (imagem, CC e texto)</figcaption>
+            </figure>
+          </div>
+
           <ul>
             <li><strong>Situação hipotética:</strong> um convite de visita ao APERS traz foto sem descrição, vídeo sem legendas e orientações apenas por cores.</li>
             <li>Crie uma solução para cada barreira. Explique quem ela ajuda e como amplia a autonomia.</li>
@@ -332,10 +613,38 @@
         </div>
       </article>
 
+      <!-- Parada 5 -->
       <article class="stop" id="parada-5">
         <div class="stop-number" aria-hidden="true">5</div>
         <div class="stop-content">
           <h2>Confira o que aprendeu</h2>
+
+          <div class="figures-strip">
+            <figure class="figure-card">
+              <svg width="92" height="86" viewBox="0 0 92 86" role="img" aria-label="Ilustração de lista de verificação com estrela dourada">
+                <rect x="12" y="10" width="46" height="62" rx="5" fill="#fff" stroke="#1e293b" stroke-width="2.5" />
+                <path d="M19 24l3 3 6-6" fill="none" stroke="#177a48" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="32" y1="24" x2="50" y2="24" stroke="#64748b" stroke-width="2.5" />
+                <path d="M19 38l3 3 6-6" fill="none" stroke="#177a48" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="32" y1="38" x2="50" y2="38" stroke="#64748b" stroke-width="2.5" />
+                <path d="M19 52l3 3 6-6" fill="none" stroke="#177a48" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="32" y1="52" x2="50" y2="52" stroke="#64748b" stroke-width="2.5" />
+                <polygon points="66,46 70,56 81,56 72,62 75,72 66,66 57,72 60,62 51,56 62,56" fill="#f5b700" stroke="#1e293b" stroke-width="2" />
+              </svg>
+              <figcaption>Checklist e estrela</figcaption>
+            </figure>
+
+            <figure class="figure-card">
+              <svg width="92" height="86" viewBox="0 0 92 86" role="img" aria-label="Ilustração de estudante com boné verde a fazer sinal de positivo">
+                <circle cx="44" cy="26" r="11" fill="#f1c27d" />
+                <path d="M30 22h28c-2-10-10-14-14-14s-12 4-14 14z" fill="#16a34a" />
+                <rect x="31" y="38" width="26" height="36" rx="8" fill="#8b5cf6" />
+                <circle cx="66" cy="40" r="7" fill="#f1c27d" stroke="#1e293b" stroke-width="2" />
+              </svg>
+              <figcaption>Jovem com sinal de positivo</figcaption>
+            </figure>
+          </div>
+
           <ul>
             <li>
               <strong>Responda antes de olhar as respostas:</strong>
@@ -368,10 +677,38 @@
         </div>
       </article>
 
+      <!-- Parada 6 -->
       <article class="stop" id="parada-6">
         <div class="stop-number" aria-hidden="true">6</div>
         <div class="stop-content">
           <h2>Continue no portal do APERS</h2>
+
+          <div class="figures-strip">
+            <figure class="figure-card">
+              <svg width="118" height="82" viewBox="0 0 118 82" role="img" aria-label="Fotografia ilustrada da fachada lateral do edifício com árvore">
+                <rect x="4" y="4" width="110" height="74" rx="6" fill="#efe6d5" stroke="#b9a88a" stroke-width="2" />
+                <rect x="18" y="14" width="18" height="22" fill="#5c4d3c" />
+                <rect x="46" y="14" width="18" height="22" fill="#5c4d3c" />
+                <rect x="74" y="14" width="18" height="22" fill="#5c4d3c" />
+                <rect x="18" y="44" width="18" height="22" fill="#5c4d3c" />
+                <rect x="46" y="44" width="18" height="22" fill="#5c4d3c" />
+                <rect x="74" y="44" width="18" height="22" fill="#5c4d3c" />
+                <circle cx="24" cy="58" r="22" fill="#2d7a46" />
+              </svg>
+              <figcaption>Edifício do APERS</figcaption>
+            </figure>
+
+            <figure class="figure-card">
+              <svg width="118" height="82" viewBox="0 0 118 82" role="img" aria-label="Ilustração de computador portátil com cursor no ecrã">
+                <rect x="20" y="10" width="78" height="50" rx="5" fill="#1e293b" />
+                <rect x="25" y="15" width="68" height="40" rx="2" fill="#e0f2fe" />
+                <polygon points="56,26 56,42 61,37 67,43 70,40 64,34 70,34" fill="#0f172a" />
+                <rect x="10" y="60" width="98" height="8" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="2" />
+              </svg>
+              <figcaption>Acesso pelo navegador</figcaption>
+            </figure>
+          </div>
+
           <ul>
             <li>
               <strong>Acessibilidade:</strong> conheça os recursos informados pelo portal.
@@ -391,15 +728,42 @@
       </article>
     </section>
 
+    <!-- Rodapé informativo + Ícone (i) -->
     <footer class="footer-info" aria-label="Notas sobre o material e fontes">
-      <ul>
-        <li><strong>Neste infográfico:</strong> linguagem direta, etapas numeradas e informação que não dependa apenas de cores.</li>
-        <li><strong>Imagem estática:</strong> para acesso por leitores de tela, acompanhe este material de uma versão textual acessível. Os recursos do portal são acessados nos endereços acima.</li>
-      </ul>
-      <p class="source-note">
-        Fonte das informações: portal do APERS. Fotografias fornecidas pelo autor do material.
-      </p>
+      <svg width="56" height="56" viewBox="0 0 56 56" role="img" aria-label="Ícone informativo i dentro de círculo">
+        <circle cx="28" cy="28" r="24" fill="#ffffff" stroke="#132219" stroke-width="3.5" />
+        <circle cx="28" cy="17" r="3.2" fill="#132219" />
+        <rect x="25.5" y="24" width="5" height="16" rx="2" fill="#132219" />
+      </svg>
+
+      <div>
+        <ul>
+          <li><strong>Neste infográfico:</strong> linguagem direta, etapas numeradas e informação que não dependa apenas de cores.</li>
+          <li><strong>Imagem estática:</strong> para acesso por leitores de tela, acompanhe este material de uma versão textual acessível. Os recursos do portal são acessados nos endereços acima.</li>
+        </ul>
+        <p class="source-note">
+          Fonte das informações: portal do APERS. Fotografias fornecidas pelo autor do material.
+        </p>
+      </div>
     </footer>
+
+    <!-- Anexo completo ao final do HTML -->
+    <section class="full-attachment-section" id="anexo-completo" aria-label="Anexo completo: Infográfico APERS Acessível">
+      <h2>Anexo completo: APERS Acessível</h2>
+      <p class="attachment-note">
+        Imagem anexada na íntegra. Caso abra este ficheiro localmente na mesma pasta da imagem, atualize o atributo <code>src</code> da tag <code><img></code> para o nome exato do ficheiro (por exemplo, <code>Designer_2.png</code>).
+      </p>
+      <div class="attachment-img-wrapper">
+        <img
+          src="Designer_2.png"
+          alt="Infográfico completo APERS Acessível: Uma jornada pela memória e pela inclusão — 6 paradas para aprender e agir, contendo objetivo, público-alvo, habilidades, como explorar, as 6 paradas numeradas com ilustrações e fotografias, links do portal do APERS e notas finais."
+          onerror="this.style.display='none'; document.getElementById('img-fallback').hidden=false;"
+        />
+        <p id="img-fallback" class="attachment-fallback-msg" hidden>
+          A imagem local <code>Designer_2.png</code> não foi encontrada na mesma pasta deste ficheiro HTML. Coloque o ficheiro <code>Designer_2.png</code> junto ao HTML (ou altere o <code>src</code>) para visualizá-lo aqui.
+        </p>
+      </div>
+    </section>
   </main>
 </body>
 </html>
